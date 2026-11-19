@@ -14,7 +14,13 @@ public class LogoutModel : PageModel
         _signInManager = signInManager;
     }
 
-    public IActionResult OnGet() => RedirectToPage("/Index");
+    // страница подтверждения выхода; гостя отправляем на главную
+    public IActionResult OnGet()
+    {
+        if (User.Identity?.IsAuthenticated != true)
+            return RedirectToPage("/Index");
+        return Page();
+    }
 
     public async Task<IActionResult> OnPostAsync()
     {
