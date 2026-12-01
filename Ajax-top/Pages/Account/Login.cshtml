@@ -4,31 +4,43 @@
     ViewData["Title"] = "Вход";
 }
 
-<div class="auth-container">
-    <h1>Вход в аккаунт</h1>
-    <p class="auth-description">Войди, чтобы создавать и редактировать резюме</p>
+<section class="auth-card">
+    <div class="auth-side">
+        <p class="auth-badge">С возвращением</p>
+        <h2>Продолжим строить карьеру</h2>
+        <ul>
+            <li>Редактируй свои резюме</li>
+            <li>Смотри анкеты других студентов</li>
+            <li>Будь на виду у работодателей</li>
+        </ul>
+    </div>
 
-    <form method="post" class="auth-form">
-        <input type="hidden" asp-for="ReturnUrl" />
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="auth-body">
+        <h1>Вход</h1>
+        <p class="auth-lead">Введи email и пароль от аккаунта CollegeJob</p>
 
-        <div>
-            <label asp-for="Input.Email">Email</label>
-            <input asp-for="Input.Email" type="email" placeholder="email@example.com">
-            <span asp-validation-for="Input.Email" class="text-danger"></span>
-        </div>
-        <div>
-            <label asp-for="Input.Password">Пароль</label>
-            <input asp-for="Input.Password" type="password">
-            <span asp-validation-for="Input.Password" class="text-danger"></span>
-        </div>
-        <label class="auth-remember">
-            <input asp-for="Input.RememberMe" type="checkbox">
-            Запомнить меня
-        </label>
+        <form method="post" class="auth-fields">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-        <button type="submit">Войти</button>
-    </form>
+            <div class="auth-field">
+                <label asp-for="Input.Email">Email</label>
+                <input asp-for="Input.Email" type="email" placeholder="email@example.com">
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="auth-field">
+                <label asp-for="Input.Password">Пароль</label>
+                <input asp-for="Input.Password" type="password" placeholder="Твой пароль">
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <label class="auth-check">
+                <input asp-for="Input.RememberMe" type="checkbox">
+                Запомнить меня
+            </label>
 
-    <p class="auth-switch">Нет аккаунта? <a asp-page="/Account/Register">Зарегистрироваться</a></p>
-</div>
+            <button type="submit" class="auth-submit">Войти</button>
+        </form>
+
+        <p class="auth-switch">Нет аккаунта? <a asp-page="/Account/Register">Зарегистрироваться</a></p>
+    </div>
+</section>

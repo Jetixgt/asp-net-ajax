@@ -1,0 +1,16 @@
+@page
+@{
+    ViewData["Title"] = "Вы вышли";
+}
+
+<section class="auth-card auth-card-small">
+    <div class="auth-body">
+        <div class="auth-done">✓</div>
+        <h1>Ты вышел из аккаунта</h1>
+        <p class="auth-lead">До встречи! Чтобы снова создавать резюме, войди ещё раз.</p>
+        <div class="auth-fields">
+            <a class="auth-submit" asp-page="/Account/Login">Войти снова</a>
+            <a class="auth-secondary" asp-page="/Index">На главную</a>
+        </div>
+    </div>
+</section>

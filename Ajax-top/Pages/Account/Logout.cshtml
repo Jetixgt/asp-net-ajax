@@ -4,10 +4,13 @@
     ViewData["Title"] = "Выход";
 }
 
-<div class="auth-container">
-    <h1>Выход из аккаунта</h1>
-    <p class="auth-description">Ты вошёл как @User.Identity?.Name. Точно выйти?</p>
-    <form method="post" class="auth-form">
-        <button type="submit">Выйти</button>
-    </form>
-</div>
+<section class="auth-card auth-card-small">
+    <div class="auth-body">
+        <h1>Выйти из аккаунта?</h1>
+        <p class="auth-lead">Сейчас ты вошёл как <b>@User.Identity?.Name</b></p>
+        <form method="post" class="auth-fields">
+            <button type="submit" class="auth-submit">Выйти</button>
+            <a class="auth-secondary" asp-page="/Index">Остаться</a>
+        </form>
+    </div>
+</section>
