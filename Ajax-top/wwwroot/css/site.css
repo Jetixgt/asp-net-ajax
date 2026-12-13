@@ -1474,6 +1474,19 @@ body {
     color: #fff;
 }
 
+.my-resume-btn-danger.is-confirm {
+    border-color: #b42318;
+    background: #b42318;
+    color: #fff;
+    animation: confirm-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes confirm-pulse {
+    to {
+        box-shadow: 0 0 0 5px rgba(180, 35, 24, 0.18);
+    }
+}
+
 .my-resume-btn:disabled {
     cursor: wait;
     opacity: 0.6;
@@ -1510,5 +1523,28 @@ body {
 
     .my-resumes-hero h1 {
         font-size: 30px;
+    }
+}
+
+/* компактный хедер для вошедшего пользователя */
+@media (min-width: 761px) {
+    .header-container {
+        width: min(1240px, 100%);
+    }
+
+    .site-nav {
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+
+    .site-nav a {
+        white-space: nowrap;
+    }
+
+    .nav-user {
+        max-width: 170px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

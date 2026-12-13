@@ -98,10 +98,19 @@
                 const id = button.dataset.deleteId;
                 const card = button.closest(".my-resume-card");
 
-                if (!confirm(`Удалить резюме «${button.dataset.name}»?`)) {
+                // первое нажатие просит подтверждения, второе — удаляет
+                if (!button.classList.contains("is-confirm")) {
+                    button.classList.add("is-confirm");
+                    button.textContent = "Точно удалить? Нажми ещё раз";
+                    clearTimeout(button.resetTimer);
+                    button.resetTimer = setTimeout(() => {
+                        button.classList.remove("is-confirm");
+                        button.textContent = "Удалить резюме";
+                    }, 6000);
                     return;
                 }
 
+                clearTimeout(button.resetTimer);
                 button.disabled = true;
                 button.textContent = "Удаляем...";
 
@@ -127,6 +136,7 @@
                 } catch (error) {
                     console.error(error);
                     button.disabled = false;
+                    button.classList.remove("is-confirm");
                     button.textContent = "Удалить резюме";
                     showStatus("Не удалось удалить резюме. Попробуй ещё раз.", "error");
                 }
