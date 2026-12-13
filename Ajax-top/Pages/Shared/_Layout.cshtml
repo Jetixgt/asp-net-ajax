@@ -26,7 +26,7 @@
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <a class="nav-my-resumes" asp-page="/MyResumes">Мои резюме</a>
-                    <span class="nav-user">@User.Identity.Name</span>
+                    <a class="nav-profile" asp-page="/Profile" title="@User.Identity.Name">Мой профиль</a>
                     <a asp-page="/Account/Logout">Выйти</a>
                 }
                 else
