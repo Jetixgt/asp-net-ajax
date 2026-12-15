@@ -36,11 +36,11 @@
             <dd class="tally-number">@Model.Resumes.Count</dd>
         </div>
         <div class="tally tally-reverse">
-            <dt class="tally-label">специальностей</dt>
+            <dt class="tally-label">@RussianText.Plural(Model.Specialities.Count, "специальность", "специальности", "специальностей")</dt>
             <dd class="tally-number">@Model.Specialities.Count</dd>
         </div>
         <div class="tally tally-reverse">
-            <dt class="tally-label">технологий</dt>
+            <dt class="tally-label">@RussianText.Plural(Model.Technologies.Count, "технология", "технологии", "технологий")</dt>
             <dd class="tally-number">@Model.Technologies.Count</dd>
         </div>
     </dl>

@@ -15,6 +15,13 @@ public class Student
     public string Course { get; set; } = "";
     public string BirthDate { get; set; } = "";
     public string[] Technologies { get; set; } = Array.Empty<string>();
+
+    // новые поля резюме
+    public string City { get; set; } = "";
+    public string WorkFormat { get; set; } = "";
+    public string About { get; set; } = "";
+    public string PortfolioUrl { get; set; } = "";
+
     public string UserId { get; set; } = "";
     public ApplicationUser? User {get; set; }
 
@@ -24,4 +31,14 @@ public class Student
         DateTime.TryParse(BirthDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
             ? date.ToString("d MMMM yyyy", Russian)
             : BirthDate;
+
+    // «2 курс, Москва» — город показываем, только если он указан
+    [NotMapped]
+    public string CourseAndCity =>
+        string.Join(", ", new[] { Course, City }.Where(part => !string.IsNullOrWhiteSpace(part)));
+
+    // ссылка без http(s):// для красивого показа
+    [NotMapped]
+    public string PortfolioText =>
+        PortfolioUrl.Replace("https://", "").Replace("http://", "").TrimEnd('/');
 }

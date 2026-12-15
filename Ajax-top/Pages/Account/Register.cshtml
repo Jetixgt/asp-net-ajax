@@ -19,6 +19,7 @@
         <p class="page-lead">Три поля, и аккаунт готов</p>
 
         <form method="post" class="auth-form">
+            <input type="hidden" asp-for="ReturnUrl" />
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="field">
@@ -40,7 +41,7 @@
             <button type="submit" class="btn btn-wide">Создать аккаунт</button>
         </form>
 
-        <p class="auth-switch">Уже есть аккаунт? <a class="link-pen" asp-page="/Account/Login">Войти</a></p>
+        <p class="auth-switch">Уже есть аккаунт? <a class="link-pen" asp-page="/Account/Login" asp-route-returnUrl="@Model.ReturnUrl">Войти</a></p>
     </section>
 </div>
 

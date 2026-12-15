@@ -1,13 +1,26 @@
 @page
 @model EditResumeModel
 @{
-    ViewData["Title"] = "Изменить резюме";
-    string[] specialities = { "Программирование", "Дизайн", "Маркетинг" };
-    string[] courses = { "1 курс", "2 курс", "3 курс", "4 курс" };
-    (string Value, string Id)[] technologies =
-    {
-        ("HTML/CSS", "html"), ("JavaScript", "js"), ("C#", "csharp"), ("Python", "python")
-    };
+    ViewData["Title"] = Model.IsForeign ? "Чужое резюме" : "Изменить резюме";
+}
+
+@if (Model.IsForeign)
+{
+    <div class="page page-tiny">
+        <section class="sheet">
+            <span class="stamp">Нет доступа</span>
+            <h1 class="sheet-title">Это чужое резюме</h1>
+            <p class="page-lead">
+                Резюме «@Model.Resume?.Name» повесил другой пользователь.
+                Изменять его может только автор.
+            </p>
+            <div class="form-actions">
+                <a class="btn" asp-page="/Resume" asp-route-id="@Model.Resume?.Id">Открыть резюме</a>
+                <a class="btn btn-ghost" asp-page="/MyResumes">Мои резюме</a>
+            </div>
+        </section>
+    </div>
+    return;
 }
 
 <div class="page page-narrow">
@@ -39,15 +52,35 @@
             </div>
         </div>
 
+        <div class="field-row">
+            <div class="field">
+                <label asp-for="City">Город</label>
+                <input asp-for="City" type="text" placeholder="Москва" autocomplete="address-level2" maxlength="60" required />
+                <span asp-validation-for="City" class="text-danger"></span>
+            </div>
+            <div class="field">
+                <label asp-for="WorkFormat">Что ищешь</label>
+                <select asp-for="WorkFormat" required>
+                    <option value="">Выбери формат</option>
+                    @foreach (var format in ResumeOptions.WorkFormats)
+                    {
+                        <option value="@format">@format</option>
+                    }
+                </select>
+                <span asp-validation-for="WorkFormat" class="text-danger"></span>
+            </div>
+        </div>
+
         <fieldset class="field">
             <legend>Специальность</legend>
             <div class="choices">
-                @for (var i = 0; i < specialities.Length; i++)
+                @for (var i = 0; i < ResumeOptions.Specialities.Length; i++)
                 {
+                    var speciality = ResumeOptions.Specialities[i];
                     <span class="choice choice-circle">
-                        <input type="radio" name="Speciality" value="@specialities[i]" id="speciality-@i"
-                               checked="@(Model.Speciality == specialities[i])" />
-                        <label for="speciality-@i">@specialities[i]</label>
+                        <input type="radio" name="Speciality" value="@speciality" id="speciality-@i"
+                               checked="@(Model.Speciality == speciality)" />
+                        <label for="speciality-@i">@speciality</label>
                     </span>
                 }
             </div>
@@ -59,7 +92,7 @@
                 <label asp-for="Course">Курс</label>
                 <select asp-for="Course" required>
                     <option value="">Выбери курс</option>
-                    @foreach (var course in courses)
+                    @foreach (var course in ResumeOptions.Courses)
                     {
                         <option value="@course">@course</option>
                     }
@@ -76,7 +109,7 @@
         <fieldset class="field">
             <legend>Технологии</legend>
             <div class="choices">
-                @foreach (var technology in technologies)
+                @foreach (var technology in ResumeOptions.Technologies)
                 {
                     <span class="choice choice-mark">
                         <input type="checkbox" name="Technologies" value="@technology.Value" id="@technology.Id"
@@ -86,6 +119,19 @@
                 }
             </div>
         </fieldset>
+
+        <div class="field">
+            <label asp-for="About">О себе</label>
+            <textarea asp-for="About" rows="4" maxlength="@ResumeOptions.AboutMaxLength"
+                      placeholder="Чем увлекаешься, какие проекты делал, чему хочешь научиться"></textarea>
+            <span asp-validation-for="About" class="text-danger"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="PortfolioUrl">Портфолио или GitHub <span class="field-optional">необязательно</span></label>
+            <input asp-for="PortfolioUrl" type="url" placeholder="https://github.com/username" />
+            <span asp-validation-for="PortfolioUrl" class="text-danger"></span>
+        </div>
 
         <div class="form-actions">
             <button class="btn" type="submit">Сохранить изменения</button>

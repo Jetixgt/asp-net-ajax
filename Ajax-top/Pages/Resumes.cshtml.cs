@@ -24,6 +24,9 @@ public class ResumesModel : PageModel
     [BindProperty(SupportsGet = true)]
     public string SpecialityFilter { get; set; } = string.Empty;
 
+    [BindProperty(SupportsGet = true)]
+    public string WorkFormatFilter { get; set; } = string.Empty;
+
     public List<string> Specialities { get; set; } = new();
 
     public string? CurrentUserId { get; set; }
@@ -42,10 +45,16 @@ public class ResumesModel : PageModel
             .OrderBy(speciality => speciality, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
 
+        // ищем и по имени, и по городу
+        var search = Search?.Trim() ?? "";
         Students = students
             .Where(student =>
-                string.IsNullOrWhiteSpace(Search) ||
-                student.Name.Contains(Search.Trim(), StringComparison.OrdinalIgnoreCase))
+                search.Length == 0 ||
+                student.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                student.City.Contains(search, StringComparison.OrdinalIgnoreCase))
+            .Where(student =>
+                string.IsNullOrEmpty(WorkFormatFilter) ||
+                student.WorkFormat == WorkFormatFilter)
             .Where(student =>
                 string.IsNullOrEmpty(SpecialityFilter) ||
                 student.Speciality == SpecialityFilter)

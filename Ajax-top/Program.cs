@@ -48,12 +48,12 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
+    // при локальном запуске по http перенаправление не нужно: без https-порта оно пишет предупреждение в консоль
+    app.UseHttpsRedirection();
 }
 
 // пустые ответы 404 показываем своей страницей «Не найдено»
 app.UseStatusCodePagesWithReExecute("/NotFound");
-
-app.UseHttpsRedirection();
 
 app.UseRouting();
 

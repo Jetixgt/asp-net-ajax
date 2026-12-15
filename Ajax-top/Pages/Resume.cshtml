@@ -15,8 +15,20 @@
             <header class="resume-sheet-head">
                 <span class="stamp">@resume.Speciality</span>
                 <h1>@resume.Name</h1>
-                <p class="resume-sheet-course">@resume.Course</p>
+                <p class="resume-sheet-course">@resume.CourseAndCity</p>
+                @if (!string.IsNullOrWhiteSpace(resume.WorkFormat))
+                {
+                    <p class="flyer-want flyer-want-big">Ищу: @resume.WorkFormat.ToLower()</p>
+                }
             </header>
+
+            @if (!string.IsNullOrWhiteSpace(resume.About))
+            {
+                <section class="resume-sheet-section">
+                    <h2>О себе</h2>
+                    <p class="resume-about">@resume.About</p>
+                </section>
+            }
 
             <section class="resume-sheet-section">
                 <h2>Контакты</h2>
@@ -29,6 +41,13 @@
                         <dt>Email</dt>
                         <dd><a href="mailto:@resume.Email">@resume.Email</a></dd>
                     </div>
+                    @if (!string.IsNullOrWhiteSpace(resume.PortfolioUrl))
+                    {
+                        <div>
+                            <dt>Портфолио</dt>
+                            <dd><a href="@resume.PortfolioUrl" target="_blank" rel="noopener noreferrer">@resume.PortfolioText</a></dd>
+                        </div>
+                    }
                     <div>
                         <dt>Дата рождения</dt>
                         <dd>@(string.IsNullOrWhiteSpace(resume.BirthDate) ? "Не указана" : resume.BirthDateText)</dd>

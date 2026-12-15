@@ -34,7 +34,11 @@
             <article class="flyer my-flyer" data-id="@resume.Id">
                 <span class="stamp">@resume.Speciality</span>
                 <h2 class="flyer-name">@resume.Name</h2>
-                <p class="flyer-meta">@resume.Course</p>
+                <p class="flyer-meta">@resume.CourseAndCity</p>
+                @if (!string.IsNullOrWhiteSpace(resume.WorkFormat))
+                {
+                    <p class="flyer-want">Ищу: @resume.WorkFormat.ToLower()</p>
+                }
 
                 <dl class="info-list info-list-compact">
                     <div><dt>Телефон</dt><dd>@resume.Phone</dd></div>
@@ -121,6 +125,8 @@
                     } else {
                         card.classList.add("is-removing");
                         card.addEventListener("animationend", () => card.remove(), { once: true });
+                        // если анимация не доиграла (например, вкладка в фоне), всё равно убираем карточку
+                        setTimeout(() => card.remove(), 900);
                     }
 
                     counter.textContent = result.left;

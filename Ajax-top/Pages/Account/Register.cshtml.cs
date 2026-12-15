@@ -22,6 +22,10 @@ public class RegisterModel : PageModel
     [BindProperty]
     public RegisterInput Input { get; set; } = new();
 
+    // куда вернуть пользователя после регистрации
+    [BindProperty(SupportsGet = true)]
+    public string? ReturnUrl { get; set; }
+
     public class RegisterInput
     {
         [Required(ErrorMessage = "Укажите email")]
@@ -56,6 +60,9 @@ public class RegisterModel : PageModel
         if (result.Succeeded)
         {
             await _signInManager.SignInAsync(user, isPersistent: false);
+            // возвращаем только на локальные адреса
+            if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
+                return LocalRedirect(ReturnUrl);
             return RedirectToPage("/Index");
         }
 

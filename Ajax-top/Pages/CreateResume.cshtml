@@ -37,21 +37,35 @@
                 </div>
             </div>
 
+            <div class="field-row">
+                <div class="field">
+                    <label for="city">Город</label>
+                    <input id="city" type="text" name="City" placeholder="Москва"
+                           autocomplete="address-level2" maxlength="60" required>
+                </div>
+                <div class="field">
+                    <label for="work-format">Что ищешь</label>
+                    <select id="work-format" name="WorkFormat" required>
+                        <option value="">Выбери формат</option>
+                        @foreach (var format in ResumeOptions.WorkFormats)
+                        {
+                            <option value="@format">@format</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
             <fieldset class="field">
                 <legend>Специальность</legend>
                 <div class="choices">
-                    <span class="choice choice-circle">
-                        <input type="radio" name="Speciality" value="Программирование" id="dev" required>
-                        <label for="dev">Программирование</label>
-                    </span>
-                    <span class="choice choice-circle">
-                        <input type="radio" name="Speciality" value="Дизайн" id="design">
-                        <label for="design">Дизайн</label>
-                    </span>
-                    <span class="choice choice-circle">
-                        <input type="radio" name="Speciality" value="Маркетинг" id="marketing">
-                        <label for="marketing">Маркетинг</label>
-                    </span>
+                    @for (var i = 0; i < ResumeOptions.Specialities.Length; i++)
+                    {
+                        <span class="choice choice-circle">
+                            <input type="radio" name="Speciality" value="@ResumeOptions.Specialities[i]"
+                                   id="speciality-@i" required="@(i == 0)">
+                            <label for="speciality-@i">@ResumeOptions.Specialities[i]</label>
+                        </span>
+                    }
                 </div>
             </fieldset>
 
@@ -60,10 +74,10 @@
                     <label for="courses">Курс</label>
                     <select name="Course" id="courses" required>
                         <option value="">Выбери курс</option>
-                        <option value="1 курс">1 курс</option>
-                        <option value="2 курс">2 курс</option>
-                        <option value="3 курс">3 курс</option>
-                        <option value="4 курс">4 курс</option>
+                        @foreach (var course in ResumeOptions.Courses)
+                        {
+                            <option value="@course">@course</option>
+                        }
                     </select>
                 </div>
                 <div class="field">
@@ -75,24 +89,29 @@
             <fieldset class="field">
                 <legend>Технологии</legend>
                 <div class="choices">
-                    <span class="choice choice-mark">
-                        <input type="checkbox" name="Technologies" value="HTML/CSS" id="html">
-                        <label for="html">HTML/CSS</label>
-                    </span>
-                    <span class="choice choice-mark">
-                        <input type="checkbox" name="Technologies" value="JavaScript" id="js">
-                        <label for="js">JavaScript</label>
-                    </span>
-                    <span class="choice choice-mark">
-                        <input type="checkbox" name="Technologies" value="C#" id="csharp">
-                        <label for="csharp">C#</label>
-                    </span>
-                    <span class="choice choice-mark">
-                        <input type="checkbox" name="Technologies" value="Python" id="python">
-                        <label for="python">Python</label>
-                    </span>
+                    @foreach (var technology in ResumeOptions.Technologies)
+                    {
+                        <span class="choice choice-mark">
+                            <input type="checkbox" name="Technologies" value="@technology.Value" id="@technology.Id">
+                            <label for="@technology.Id">@technology.Value</label>
+                        </span>
+                    }
                 </div>
             </fieldset>
+
+            <div class="field">
+                <label for="about">О себе</label>
+                <textarea id="about" name="About" rows="4" maxlength="@ResumeOptions.AboutMaxLength"
+                          placeholder="Чем увлекаешься, какие проекты делал, чему хочешь научиться"
+                          data-counter="about-counter"></textarea>
+                <span class="field-hint" id="about-counter" aria-live="polite">0 / @ResumeOptions.AboutMaxLength</span>
+            </div>
+
+            <div class="field">
+                <label for="portfolio">Портфолио или GitHub <span class="field-optional">необязательно</span></label>
+                <input id="portfolio" type="url" name="PortfolioUrl" placeholder="https://github.com/username"
+                       pattern="https?://.+" title="Ссылка должна начинаться с http:// или https://">
+            </div>
 
             <div class="form-actions">
                 <button class="btn" type="submit">Повесить на доску</button>
@@ -109,7 +128,9 @@
                 <span class="stamp" id="preview-speciality"></span>
                 <h2 class="flyer-name" id="preview-name"></h2>
                 <p class="flyer-meta" id="preview-course"></p>
+                <p class="flyer-want" id="preview-format"></p>
                 <p class="flyer-skills" id="preview-technologies"></p>
+                <p class="flyer-about" id="preview-about"></p>
                 <p class="flyer-contact" id="preview-email"></p>
                 <div class="flyer-actions">
                     <a class="link-pen" id="preview-link" href="#" hidden>Открыть резюме</a>
@@ -145,6 +166,8 @@
                 speciality: document.querySelector("#preview-speciality"),
                 name: document.querySelector("#preview-name"),
                 course: document.querySelector("#preview-course"),
+                format: document.querySelector("#preview-format"),
+                about: document.querySelector("#preview-about"),
                 technologies: document.querySelector("#preview-technologies"),
                 email: document.querySelector("#preview-email"),
                 link: document.querySelector("#preview-link"),
@@ -168,7 +191,10 @@
                     email: data.get("Email"),
                     speciality: data.get("Speciality"),
                     course: data.get("Course"),
-                    technologies: data.getAll("Technologies")
+                    technologies: data.getAll("Technologies"),
+                    city: data.get("City"),
+                    workFormat: data.get("WorkFormat"),
+                    about: data.get("About")
                 };
             }
 
@@ -176,7 +202,11 @@
             function renderPreview(resume) {
                 preview.speciality.textContent = resume.speciality || "Специальность";
                 preview.name.textContent = (resume.name || "").trim() || "Имя Фамилия";
-                preview.course.textContent = resume.course || "Курс не выбран";
+                const city = (resume.city || "").trim();
+                preview.course.textContent = [resume.course || "Курс не выбран", city].filter(Boolean).join(", ");
+                preview.format.textContent = resume.workFormat ? "Ищу: " + resume.workFormat.toLowerCase() : "";
+                const about = (resume.about || "").trim();
+                preview.about.textContent = about.length > 140 ? about.slice(0, 140).trimEnd() + "…" : about;
                 preview.email.textContent = (resume.email || "").trim() || "email@example.com";
                 preview.technologies.innerHTML = resume.technologies && resume.technologies.length
                     ? resume.technologies.map(t => `<mark>${escapeHtml(t)}</mark>`).join(" ")
@@ -199,7 +229,14 @@
                 status.dataset.kind = kind || "";
             }
 
+            const aboutField = document.querySelector("#about");
+            const aboutCounter = document.querySelector("#about-counter");
+            function updateCounter() {
+                aboutCounter.textContent = aboutField.value.length + " / " + aboutField.maxLength;
+            }
+
             form.addEventListener("input", function () {
+                updateCounter();
                 setPosted(null);
                 renderPreview(readForm());
             });
@@ -242,6 +279,8 @@
 
             // ОЧИСТКА ФОРМЫ
             form.addEventListener("reset", function () {
+                // событие reset срабатывает до очистки полей, поэтому счётчик обновляем чуть позже
+                setTimeout(updateCounter);
                 if (keepPreview) {
                     keepPreview = false;
                     return;
@@ -269,7 +308,8 @@
                         <article class="flyer flyer-compact">
                             <span class="stamp">${escapeHtml(student.speciality)}</span>
                             <h3 class="flyer-name">${escapeHtml(student.name)}</h3>
-                            <p class="flyer-meta">${escapeHtml(student.course)}, ${escapeHtml(student.phone)}</p>
+                            <p class="flyer-meta">${[student.course, student.city, student.phone].filter(Boolean).map(escapeHtml).join(", ")}</p>
+                            ${student.workFormat ? `<p class="flyer-want">Ищу: ${escapeHtml(student.workFormat.toLowerCase())}</p>` : ""}
                             <p class="flyer-skills">${student.technologies.length
                                 ? student.technologies.map(t => `<mark>${escapeHtml(t)}</mark>`).join(" ")
                                 : '<span class="muted">Технологии не указаны</span>'}</p>

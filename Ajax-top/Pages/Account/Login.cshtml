@@ -17,6 +17,10 @@
     <section class="sheet auth-sheet">
         <h1>Вход</h1>
         <p class="page-lead">Введи email и пароль от аккаунта</p>
+        @if (!string.IsNullOrEmpty(Model.ReturnUrl))
+        {
+            <p class="auth-notice">Эта страница доступна только после входа. Войди, и мы вернём тебя туда.</p>
+        }
 
         <form method="post" class="auth-form">
             <input type="hidden" asp-for="ReturnUrl" />
@@ -40,7 +44,7 @@
             <button type="submit" class="btn btn-wide">Войти</button>
         </form>
 
-        <p class="auth-switch">Нет аккаунта? <a class="link-pen" asp-page="/Account/Register">Зарегистрироваться</a></p>
+        <p class="auth-switch">Нет аккаунта? <a class="link-pen" asp-page="/Account/Register" asp-route-returnUrl="@Model.ReturnUrl">Зарегистрироваться</a></p>
     </section>
 </div>
 

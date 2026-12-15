@@ -2,7 +2,8 @@
 @model ResumesModel
 @{
     ViewData["Title"] = "Доска резюме";
-    var filtered = !string.IsNullOrWhiteSpace(Model.Search) || !string.IsNullOrEmpty(Model.SpecialityFilter);
+    var filtered = !string.IsNullOrWhiteSpace(Model.Search) || !string.IsNullOrEmpty(Model.SpecialityFilter)
+        || !string.IsNullOrEmpty(Model.WorkFormatFilter);
 }
 
 <div class="page">
@@ -10,7 +11,7 @@
         <div>
             <h1>Доска резюме</h1>
             <p class="page-lead">
-                Ищи студентов по имени и специальности.
+                Ищи студентов по имени, городу, специальности и формату работы.
                 Нажми на листочек внизу объявления, чтобы скопировать телефон.
             </p>
         </div>
@@ -19,9 +20,9 @@
 
     <form method="get" class="search-bar" role="search">
         <div class="field">
-            <label for="Search">Имя</label>
+            <label for="Search">Имя или город</label>
             <input id="Search" type="search" name="Search" value="@Model.Search"
-                   placeholder="Например, Анна" autocomplete="off" />
+                   placeholder="Например, Анна или Казань" autocomplete="off" />
         </div>
         <div class="field">
             <label for="SpecialityFilter">Специальность</label>
@@ -33,6 +34,16 @@
                             selected="@(speciality == Model.SpecialityFilter)">
                         @speciality
                     </option>
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label for="WorkFormatFilter">Формат работы</label>
+            <select id="WorkFormatFilter" name="WorkFormatFilter">
+                <option value="">Любой формат</option>
+                @foreach (var format in ResumeOptions.WorkFormats)
+                {
+                    <option value="@format" selected="@(format == Model.WorkFormatFilter)">@format</option>
                 }
             </select>
         </div>
@@ -55,7 +66,7 @@
             @if (filtered)
             {
                 <h2>Никого не нашли</h2>
-                <p>Проверь написание имени или выбери другую специальность.</p>
+                <p>Проверь написание или ослабь фильтры: другую специальность или формат.</p>
                 <a class="btn btn-ghost" asp-page="/Resumes">Показать все резюме</a>
             }
             else
@@ -74,7 +85,11 @@
                 <article class="flyer">
                     <span class="stamp">@student.Speciality</span>
                     <h2 class="flyer-name">@student.Name</h2>
-                    <p class="flyer-meta">@student.Course</p>
+                    <p class="flyer-meta">@student.CourseAndCity</p>
+                    @if (!string.IsNullOrWhiteSpace(student.WorkFormat))
+                    {
+                        <p class="flyer-want">Ищу: @student.WorkFormat.ToLower()</p>
+                    }
 
                     <p class="flyer-skills">
                         @if (student.Technologies.Length == 0)

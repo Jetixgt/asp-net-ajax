@@ -33,6 +33,7 @@
                 <a class="@Active("/Index")" aria-current="@Current("/Index")" asp-page="/Index">Главная</a>
                 <a class="@Active("/Resumes")" aria-current="@Current("/Resumes")" asp-page="/Resumes">Доска резюме</a>
                 <a class="@Active("/CreateResume")" aria-current="@Current("/CreateResume")" asp-page="/CreateResume">Повесить резюме</a>
+                <a class="@Active("/Stats")" aria-current="@Current("/Stats")" asp-page="/Stats">Статистика</a>
                 <a class="@Active("/About")" aria-current="@Current("/About")" asp-page="/About">О проекте</a>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
