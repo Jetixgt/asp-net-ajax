@@ -1,7 +1,12 @@
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Globalization;
+
 namespace aspnetWebApp.Models;
 
 public class Student
 {
+    private static readonly CultureInfo Russian = new("ru-RU");
+
     public int Id { get; set; }
     public string Name { get; set; } = "";
     public string Phone { get; set; } = "";
@@ -12,4 +17,11 @@ public class Student
     public string[] Technologies { get; set; } = Array.Empty<string>();
     public string UserId { get; set; } = "";
     public ApplicationUser? User {get; set; }
+
+    // дата рождения в виде «12 марта 2005»; в базу не сохраняется
+    [NotMapped]
+    public string BirthDateText =>
+        DateTime.TryParse(BirthDate, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            ? date.ToString("d MMMM yyyy", Russian)
+            : BirthDate;
 }

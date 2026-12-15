@@ -1,0 +1,15 @@
+@model string
+@* Отрывные листочки с телефоном внизу объявления.
+   Клик по листочку копирует номер и «отрывает» его. *@
+@if (!string.IsNullOrWhiteSpace(Model))
+{
+    <div class="tear-tabs">
+        @for (var i = 0; i < 6; i++)
+        {
+            <button type="button" class="tear-tab" data-copy="@Model"
+                    aria-label="Скопировать телефон @Model">
+                <span>@Model</span>
+            </button>
+        }
+    </div>
+}

@@ -1,44 +1,80 @@
 ﻿@page
 @model IndexModel
+@{
+    ViewData["Title"] = "";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+}
 
-<div class="home-page">
+<div class="page home">
     <section class="home-hero">
-        <p class="home-label">COLLEGEJOB</p>
-        <h1>Твой следующий шаг в карьере</h1>
-        <p>Публикуй резюме, расскажи о своих навыках
-            и получи возможности для профессионального роста
-        </p>
-        <div class="home-actions">
-            <a class="home-button" asp-page="/Resumes">
-                Смотреть резюме
-            </a>
-            <a class="home-button home-button-secondary" 
-            asp-page="/CreateResume">
-                Создать резюме
-            </a>
-        </div>
+        <article class="flyer flyer-hero">
+            <p class="flyer-shout">Внимание, работодатели!</p>
+            <h1>Студенты колледжа ищут первую работу</h1>
+            <p class="flyer-text">
+                Здесь студенты вешают резюме: специальность, курс, технологии и телефон.
+                Нашли подходящего кандидата? Оторвите листочек с номером и позвоните.
+            </p>
+            <p class="flyer-count">
+                Сейчас на доске: <b>@Model.ResumeCount</b> резюме
+            </p>
+
+            <nav class="tear-tabs tear-tabs-cta" aria-label="Что сделать дальше">
+                <a class="tear-tab tear-tab-cta" asp-page="/Resumes">Смотреть доску</a>
+                <a class="tear-tab tear-tab-cta" asp-page="/CreateResume">Повесить резюме</a>
+                @if (signedIn)
+                {
+                    <a class="tear-tab tear-tab-cta" asp-page="/MyResumes">Мои резюме</a>
+                }
+                else
+                {
+                    <a class="tear-tab tear-tab-cta" asp-page="/Account/Register">Завести аккаунт</a>
+                }
+            </nav>
+        </article>
+
+        <aside class="home-latest" aria-labelledby="latest-title">
+            <h2 id="latest-title" class="hand">свежее на доске</h2>
+            @if (Model.Latest.Count == 0)
+            {
+                <div class="note">
+                    <p>Доска пока пустая. Повесь первое резюме, и оно появится здесь.</p>
+                    <a class="btn" asp-page="/CreateResume">Повесить резюме</a>
+                </div>
+            }
+            else
+            {
+                <ul class="mini-flyers">
+                    @foreach (var student in Model.Latest)
+                    {
+                        <li class="mini-flyer">
+                            <a asp-page="/Resume" asp-route-id="@student.Id">
+                                <span class="stamp">@student.Speciality</span>
+                                <strong>@student.Name</strong>
+                                <span class="mini-flyer-meta">@student.Course</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+                <a class="link-pen" asp-page="/Resumes">Вся доска</a>
+            }
+        </aside>
     </section>
-    <section class="home-features">
-        <article class="home-feature">
-            <h2>Создай резюме</h2>
-            <p>
-                Расскажи о себе, специальности
-                и технологиях, которыми владеешь.
-            </p>
-        </article>
-        <article class="home-feature">
-            <h2>Изучи кандидатов</h2>
-            <p>
-                Просматривай анкеты и найди 
-                специалиста с нужными навыками.
-            </p>
-        </article>
-        <article class="home-feature">
-            <h2>Развивайся</h2>
-            <p>
-                Используй платформу как первый шаг
-                к поиску стажировки или работы.
-            </p>
-        </article>
+
+    <section class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">Как это работает</h2>
+        <ol class="steps-list">
+            <li>
+                <h3>Заведи аккаунт</h3>
+                <p>Нужны только email и пароль. Резюме привязываются к твоему аккаунту.</p>
+            </li>
+            <li>
+                <h3>Заполни анкету</h3>
+                <p>Имя, телефон, специальность, курс и технологии, которыми владеешь.</p>
+            </li>
+            <li>
+                <h3>Жди звонка</h3>
+                <p>Резюме висит на доске. Работодатель отрывает листочек с номером и звонит.</p>
+            </li>
+        </ol>
     </section>
 </div>

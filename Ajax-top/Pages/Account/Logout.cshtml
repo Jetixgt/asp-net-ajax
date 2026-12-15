@@ -4,13 +4,13 @@
     ViewData["Title"] = "Выход";
 }
 
-<section class="auth-card auth-card-small">
-    <div class="auth-body">
+<div class="page page-tiny">
+    <section class="sheet auth-sheet">
         <h1>Выйти из аккаунта?</h1>
-        <p class="auth-lead">Сейчас ты вошёл как <b>@User.Identity?.Name</b></p>
-        <form method="post" class="auth-fields">
-            <button type="submit" class="auth-submit">Выйти</button>
-            <a class="auth-secondary" asp-page="/Index">Остаться</a>
+        <p class="page-lead">Сейчас ты вошёл как <b>@User.Identity?.Name</b>. Резюме останутся на доске.</p>
+        <form method="post" class="form-actions">
+            <button type="submit" class="btn">Выйти</button>
+            <a class="btn btn-ghost" asp-page="/Index">Остаться</a>
         </form>
-    </div>
-</section>
+    </section>
+</div>

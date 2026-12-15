@@ -50,6 +50,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// пустые ответы 404 показываем своей страницей «Не найдено»
+app.UseStatusCodePagesWithReExecute("/NotFound");
+
 app.UseHttpsRedirection();
 
 app.UseRouting();

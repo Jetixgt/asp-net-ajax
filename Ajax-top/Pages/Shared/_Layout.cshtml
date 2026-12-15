@@ -1,61 +1,73 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
+@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+    string? Active(string page) => currentPage == page ? "is-active" : null;
+    string? Current(string page) => currentPage == page ? "page" : null;
+    var pageTitle = ViewData["Title"] is string title && title.Length > 0
+        ? $"{title} — Объява"
+        : "Объява — доска резюме студентов";
+}
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - aspnetWebApp</title>
-    <script type="importmap"></script>
-    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> *@
+    <title>@pageTitle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Onest:wght@400;500;600;800&display=swap" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    @* <link rel="stylesheet" href="~/aspnetWebApp.styles.css" asp-append-version="true" /> *@
-    @* <link rel="stylesheet" href="~/css/site.css"> *@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
     <header class="site-header">
         <div class="header-container">
             <a class="site-logo" asp-page="/Index">
-                College<span>Job</span>
+                <span class="logo-pin" aria-hidden="true"></span>Объява
             </a>
-            <nav class="site-nav">
-                <a asp-page="/Index">Главная</a>
-                <a asp-page="/Resumes">Каталог резюме</a>
-                <a asp-page="/CreateResume">Создать резюме</a>
-                <a asp-page="/About">О проекте</a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a class="@Active("/Index")" aria-current="@Current("/Index")" asp-page="/Index">Главная</a>
+                <a class="@Active("/Resumes")" aria-current="@Current("/Resumes")" asp-page="/Resumes">Доска резюме</a>
+                <a class="@Active("/CreateResume")" aria-current="@Current("/CreateResume")" asp-page="/CreateResume">Повесить резюме</a>
+                <a class="@Active("/About")" aria-current="@Current("/About")" asp-page="/About">О проекте</a>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <a class="nav-my-resumes" asp-page="/MyResumes">Мои резюме</a>
-                    <a class="nav-profile" asp-page="/Profile" title="@User.Identity.Name">Мой профиль</a>
-                    <a asp-page="/Account/Logout">Выйти</a>
+                    <span class="nav-divider" aria-hidden="true"></span>
+                    <a class="@Active("/MyResumes")" aria-current="@Current("/MyResumes")" asp-page="/MyResumes">Мои резюме</a>
+                    <a class="@Active("/Profile")" aria-current="@Current("/Profile")" asp-page="/Profile" title="@User.Identity.Name">Профиль</a>
+                    <a class="nav-quiet" asp-page="/Account/Logout">Выйти</a>
                 }
                 else
                 {
-                    <a asp-page="/Account/Login">Войти</a>
-                    <a asp-page="/Account/Register">Регистрация</a>
+                    <span class="nav-divider" aria-hidden="true"></span>
+                    <a class="@Active("/Account/Login")" aria-current="@Current("/Account/Login")" asp-page="/Account/Login">Войти</a>
+                    <a class="nav-cta" asp-page="/Account/Register">Регистрация</a>
                 }
             </nav>
         </div>
     </header>
 
-    <main role="main" class="site-main">
+    <main id="main" role="main" class="site-main">
         @RenderBody()
     </main>
 
     <footer class="site-footer">
         <div class="footer-container">
-            <a class="footer-logo" asp-page="/Index">
-                College<span>Job</span>
+            <a class="site-logo site-logo-small" asp-page="/Index">
+                <span class="logo-pin" aria-hidden="true"></span>Объява
             </a>
-            <p>Платформа для старта профессиональной карьеры</p>
-            <span class="footer-copy">
-                ⓒ @DateTime.Now.Year CollegeJob
-            </span>
+            <p class="hand">повесь резюме, и тебя найдут</p>
+            <span class="footer-copy">© @DateTime.Now.Year Объява. Учебный проект на ASP.NET Core</span>
         </div>
     </footer>
 
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)

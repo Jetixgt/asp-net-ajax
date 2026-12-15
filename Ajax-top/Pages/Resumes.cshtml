@@ -1,30 +1,29 @@
 @page
 @model ResumesModel
+@{
+    ViewData["Title"] = "Доска резюме";
+    var filtered = !string.IsNullOrWhiteSpace(Model.Search) || !string.IsNullOrEmpty(Model.SpecialityFilter);
+}
 
-<div class="resumes-page">
-    <div class="resumes-heading">
+<div class="page">
+    <header class="page-head">
         <div>
-            <p class="home-label">
-                COLLEGEJOB
-            </p>
-            <h1>Каталог резюме</h1>
-            <p>Знакомься со специалистами
-                и их навыками
+            <h1>Доска резюме</h1>
+            <p class="page-lead">
+                Ищи студентов по имени и специальности.
+                Нажми на листочек внизу объявления, чтобы скопировать телефон.
             </p>
         </div>
+        <a class="btn" asp-page="/CreateResume">Повесить резюме</a>
+    </header>
 
-        <a class="home-button" asp-page="/CreateResume">
-            Создать резюме
-        </a>
-    </div>
-
-    <form method="get" class="resume-search-form">
-        <div class="search-field">
-            <label for="Search">Поиск по имени</label>
-            <input id="Search" type="text" name="Search" value="@Model.Search"
-                   placeholder="Введите имя кандидата" />
+    <form method="get" class="search-bar" role="search">
+        <div class="field">
+            <label for="Search">Имя</label>
+            <input id="Search" type="search" name="Search" value="@Model.Search"
+                   placeholder="Например, Анна" autocomplete="off" />
         </div>
-        <div class="search-field">
+        <div class="field">
             <label for="SpecialityFilter">Специальность</label>
             <select id="SpecialityFilter" name="SpecialityFilter">
                 <option value="">Все специальности</option>
@@ -38,63 +37,72 @@
             </select>
         </div>
         <div class="search-actions">
-            <button class="home-button" type="submit">Найти</button>
-            <a class="search-reset" asp-page="/Resumes">Сбросить</a>
+            <button class="btn" type="submit">Найти</button>
+            @if (filtered)
+            {
+                <a class="btn btn-ghost" asp-page="/Resumes">Сбросить</a>
+            }
         </div>
     </form>
 
-    <p class="resumes-count">
-        Всего резюме:
-        @Model.Students.Count
+    <p class="board-count">
+        @(filtered ? "Найдено" : "На доске"): <b>@Model.Students.Count</b>
     </p>
 
     @if (Model.Students.Count == 0)
     {
-        <div class="resume-empty">
-            <h2>Пока нет резюме</h2>
-            <p>Стань первым - заполни анкету</p>
-            <a asp-page="/CreateResume">Создать первое резюме</a>
+        <div class="note note-empty">
+            @if (filtered)
+            {
+                <h2>Никого не нашли</h2>
+                <p>Проверь написание имени или выбери другую специальность.</p>
+                <a class="btn btn-ghost" asp-page="/Resumes">Показать все резюме</a>
+            }
+            else
+            {
+                <h2>Доска пока пустая</h2>
+                <p>Повесь первое резюме, и работодатели его увидят.</p>
+                <a class="btn" asp-page="/CreateResume">Повесить резюме</a>
+            }
         </div>
     }
     else
     {
-        <div class="resumes-grid">
+        <div class="board">
             @foreach (var student in Model.Students)
             {
-                <article class="resume-card">
-                    <p class="resume-speciality">
-                        @student.Speciality
+                <article class="flyer">
+                    <span class="stamp">@student.Speciality</span>
+                    <h2 class="flyer-name">@student.Name</h2>
+                    <p class="flyer-meta">@student.Course</p>
+
+                    <p class="flyer-skills">
+                        @if (student.Technologies.Length == 0)
+                        {
+                            <span class="muted">Технологии не указаны</span>
+                        }
+                        else
+                        {
+                            @foreach (var technology in student.Technologies)
+                            {
+                                <mark>@technology</mark>
+                            }
+                        }
                     </p>
-                    <h2>@student.Name</h2>
-                    <p>@student.Course</p>
-                    <div class="resume-details">
-                        <p>
-                            <strong>Email:</strong>
-                            @student.Email
-                        </p>
-                        <p>
-                            <strong>Телефон:</strong>
-                            @student.Phone
-                        </p>
-                        <p>
-                            <strong>Технологии:</strong>
-                            @(student.Technologies.Length > 0 ?
-                            string.Join(", ", student.Technologies)
-                            : "Не указаны")
-                        </p>
-                    </div>
-                    <div class="resume-card-actions">
-                        <a class="resume-details-button" asp-page="/Resume"
-                           asp-route-id="@student.Id">Подробнее</a>
+
+                    <p class="flyer-contact">@student.Email</p>
+
+                    <div class="flyer-actions">
+                        <a class="link-pen" asp-page="/Resume" asp-route-id="@student.Id">Открыть резюме</a>
                         @if (student.UserId == Model.CurrentUserId)
                         {
-                            <a class="resume-details-button" asp-page="/EditResume"
-                               asp-route-id="@student.Id">Редактировать</a>
+                            <a class="link-pen" asp-page="/EditResume" asp-route-id="@student.Id">Изменить</a>
                         }
                     </div>
+
+                    <partial name="_TearTabs" model="student.Phone" />
                 </article>
             }
         </div>
     }
-
 </div>

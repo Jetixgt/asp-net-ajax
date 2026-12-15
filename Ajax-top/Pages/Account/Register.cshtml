@@ -4,43 +4,46 @@
     ViewData["Title"] = "Регистрация";
 }
 
-<section class="auth-card">
-    <div class="auth-side">
-        <p class="auth-badge">Новый аккаунт</p>
-        <h2>Первый шаг к работе мечты</h2>
+<div class="page auth">
+    <aside class="sticky-note">
+        <p class="hand">Первый шаг к работе</p>
         <ul>
-            <li>Создай резюме за пару минут</li>
-            <li>Расскажи о своих навыках</li>
-            <li>Найди стажировку или работу</li>
+            <li>Заполни резюме за пару минут</li>
+            <li>Повесь его на общую доску</li>
+            <li>Жди звонка от работодателя</li>
         </ul>
-    </div>
+    </aside>
 
-    <div class="auth-body">
+    <section class="sheet auth-sheet">
         <h1>Регистрация</h1>
-        <p class="auth-lead">Заполни три поля, и аккаунт готов</p>
+        <p class="page-lead">Три поля, и аккаунт готов</p>
 
-        <form method="post" class="auth-fields">
+        <form method="post" class="auth-form">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="auth-field">
+            <div class="field">
                 <label asp-for="Input.Email">Email</label>
-                <input asp-for="Input.Email" type="email" placeholder="email@example.com">
+                <input asp-for="Input.Email" type="email" placeholder="email@example.com" autocomplete="email">
                 <span asp-validation-for="Input.Email" class="text-danger"></span>
             </div>
-            <div class="auth-field">
+            <div class="field">
                 <label asp-for="Input.Password">Пароль</label>
-                <input asp-for="Input.Password" type="password" placeholder="Минимум 6 символов, есть цифра">
+                <input asp-for="Input.Password" type="password" placeholder="Минимум 6 символов и одна цифра" autocomplete="new-password">
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
-            <div class="auth-field">
-                <label asp-for="Input.ConfirmPassword">Повторите пароль</label>
-                <input asp-for="Input.ConfirmPassword" type="password" placeholder="Ещё раз тот же пароль">
+            <div class="field">
+                <label asp-for="Input.ConfirmPassword">Пароль ещё раз</label>
+                <input asp-for="Input.ConfirmPassword" type="password" placeholder="Повтори пароль" autocomplete="new-password">
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="auth-submit">Создать аккаунт</button>
+            <button type="submit" class="btn btn-wide">Создать аккаунт</button>
         </form>
 
-        <p class="auth-switch">Уже есть аккаунт? <a asp-page="/Account/Login">Войти</a></p>
-    </div>
-</section>
+        <p class="auth-switch">Уже есть аккаунт? <a class="link-pen" asp-page="/Account/Login">Войти</a></p>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

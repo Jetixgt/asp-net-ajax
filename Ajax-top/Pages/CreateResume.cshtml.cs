@@ -42,11 +42,27 @@ public class CreateResumeModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
+        // проверяем обязательные поля и на сервере: запрос можно отправить и в обход формы
+        var missing = new List<string>();
+        if (string.IsNullOrWhiteSpace(Name)) missing.Add("имя");
+        if (string.IsNullOrWhiteSpace(Phone)) missing.Add("телефон");
+        if (string.IsNullOrWhiteSpace(Email)) missing.Add("email");
+        if (string.IsNullOrWhiteSpace(Speciality)) missing.Add("специальность");
+        if (string.IsNullOrWhiteSpace(Course)) missing.Add("курс");
+        if (missing.Count > 0)
+        {
+            return new BadRequestObjectResult(new
+            {
+                success = false,
+                message = "Заполни поля: " + string.Join(", ", missing) + "."
+            });
+        }
+
         var student = new Student
         {
-            Name = Name,
-            Phone = Phone,
-            Email = Email,
+            Name = Name.Trim(),
+            Phone = Phone.Trim(),
+            Email = Email.Trim(),
             Speciality = Speciality,
             Course = Course,
             BirthDate = BirthDate,

@@ -4,77 +4,65 @@
     ViewData["Title"] = "Мои резюме";
 }
 
-<div class="my-resumes-page">
-    <section class="my-resumes-hero">
+<div class="page">
+    <header class="page-head">
         <div>
-            <p class="home-label">ЛИЧНЫЙ КАБИНЕТ</p>
             <h1>Мои резюме</h1>
-            <p class="my-resumes-lead">
-                Здесь собраны анкеты, которые ты создал. Их можно открыть,
-                отредактировать или удалить.
+            <p class="page-lead">
+                Объявления, которые ты повесил. Их можно открыть, изменить или снять с доски.
             </p>
         </div>
-        <div class="my-resumes-stat">
-            <span id="my-resumes-count">@Model.Resumes.Count</span>
-            <p>резюме в профиле</p>
-        </div>
-    </section>
+        <p class="tally">
+            <span id="my-resumes-count" class="tally-number">@Model.Resumes.Count</span>
+            <span class="tally-label">на доске</span>
+        </p>
+    </header>
 
     @Html.AntiForgeryToken()
 
-    <p id="my-resumes-status" class="my-resumes-status" role="status" aria-live="polite"></p>
+    <p id="my-resumes-status" class="form-status" role="status" aria-live="polite"></p>
 
-    <div id="my-resumes-empty" class="my-resumes-empty" hidden="@(Model.Resumes.Count > 0)">
-        <div class="my-resumes-empty-icon">📄</div>
+    <div id="my-resumes-empty" class="note note-empty" hidden="@(Model.Resumes.Count > 0)">
         <h2>У тебя пока нет резюме</h2>
-        <p>Заполни анкету, и она появится на этой странице.</p>
-        <a class="home-button" asp-page="/CreateResume">Создать резюме</a>
+        <p>Заполни анкету, и объявление появится здесь и на общей доске.</p>
+        <a class="btn" asp-page="/CreateResume">Повесить резюме</a>
     </div>
 
-    <div id="my-resumes-grid" class="my-resumes-grid">
+    <div id="my-resumes-grid" class="board">
         @foreach (var resume in Model.Resumes)
         {
-            var initial = string.IsNullOrWhiteSpace(resume.Name) ? "?" : resume.Name.Trim()[0].ToString().ToUpper();
+            <article class="flyer my-flyer" data-id="@resume.Id">
+                <span class="stamp">@resume.Speciality</span>
+                <h2 class="flyer-name">@resume.Name</h2>
+                <p class="flyer-meta">@resume.Course</p>
 
-            <article class="my-resume-card" data-id="@resume.Id">
-                <header class="my-resume-card-top">
-                    <div class="my-resume-avatar">@initial</div>
-                    <div class="my-resume-title">
-                        <h2>@resume.Name</h2>
-                        <span class="my-resume-badge">@resume.Speciality</span>
-                    </div>
-                    <span class="my-resume-number">#@resume.Id</span>
-                </header>
+                <dl class="info-list info-list-compact">
+                    <div><dt>Телефон</dt><dd>@resume.Phone</dd></div>
+                    <div><dt>Email</dt><dd>@resume.Email</dd></div>
+                    <div><dt>Дата рождения</dt><dd>@resume.BirthDateText</dd></div>
+                </dl>
 
-                <ul class="my-resume-info">
-                    <li><span>Курс</span><strong>@resume.Course</strong></li>
-                    <li><span>Email</span><strong>@resume.Email</strong></li>
-                    <li><span>Телефон</span><strong>@resume.Phone</strong></li>
-                    <li><span>Дата рождения</span><strong>@resume.BirthDate</strong></li>
-                </ul>
-
-                <div class="my-resume-tags">
+                <p class="flyer-skills">
                     @if (resume.Technologies.Length == 0)
                     {
-                        <span class="my-resume-tag my-resume-tag-empty">Технологии не указаны</span>
+                        <span class="muted">Технологии не указаны</span>
                     }
                     else
                     {
                         @foreach (var tech in resume.Technologies)
                         {
-                            <span class="my-resume-tag">@tech</span>
+                            <mark>@tech</mark>
                         }
                     }
-                </div>
+                </p>
 
-                <footer class="my-resume-actions">
-                    <a class="my-resume-btn" asp-page="/Resume" asp-route-id="@resume.Id">Открыть</a>
-                    <a class="my-resume-btn" asp-page="/EditResume" asp-route-id="@resume.Id">Изменить</a>
-                    <button type="button" class="my-resume-btn my-resume-btn-danger"
-                            data-delete-id="@resume.Id" data-name="@resume.Name">
-                        Удалить резюме
+                <div class="flyer-actions">
+                    <a class="link-pen" asp-page="/Resume" asp-route-id="@resume.Id">Открыть</a>
+                    <a class="link-pen" asp-page="/EditResume" asp-route-id="@resume.Id">Изменить</a>
+                    <button type="button" class="link-danger" data-delete-id="@resume.Id">
+                        Снять с доски
                     </button>
-                </footer>
+                </div>
             </article>
         }
     </div>
@@ -88,6 +76,7 @@
             const counter = document.querySelector("#my-resumes-count");
             const empty = document.querySelector("#my-resumes-empty");
             const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
             grid.addEventListener("click", async function (event) {
                 const button = event.target.closest("[data-delete-id]");
@@ -96,23 +85,23 @@
                 }
 
                 const id = button.dataset.deleteId;
-                const card = button.closest(".my-resume-card");
+                const card = button.closest(".my-flyer");
 
                 // первое нажатие просит подтверждения, второе — удаляет
                 if (!button.classList.contains("is-confirm")) {
                     button.classList.add("is-confirm");
-                    button.textContent = "Точно удалить? Нажми ещё раз";
+                    button.textContent = "Точно снять? Нажми ещё раз";
                     clearTimeout(button.resetTimer);
                     button.resetTimer = setTimeout(() => {
                         button.classList.remove("is-confirm");
-                        button.textContent = "Удалить резюме";
+                        button.textContent = "Снять с доски";
                     }, 6000);
                     return;
                 }
 
                 clearTimeout(button.resetTimer);
                 button.disabled = true;
-                button.textContent = "Удаляем...";
+                button.textContent = "Снимаем...";
 
                 try {
                     const response = await fetch(`?handler=Delete&id=${encodeURIComponent(id)}`, {
@@ -126,19 +115,23 @@
 
                     const result = await response.json();
 
-                    // плавно убираем карточку из списка
-                    card.classList.add("is-removing");
-                    card.addEventListener("transitionend", () => card.remove(), { once: true });
+                    // объявление срывается с доски и падает
+                    if (reduceMotion) {
+                        card.remove();
+                    } else {
+                        card.classList.add("is-removing");
+                        card.addEventListener("animationend", () => card.remove(), { once: true });
+                    }
 
                     counter.textContent = result.left;
                     empty.hidden = result.left > 0;
-                    showStatus("Резюме удалено", "ok");
+                    showStatus("Резюме снято с доски.", "ok");
                 } catch (error) {
                     console.error(error);
                     button.disabled = false;
                     button.classList.remove("is-confirm");
-                    button.textContent = "Удалить резюме";
-                    showStatus("Не удалось удалить резюме. Попробуй ещё раз.", "error");
+                    button.textContent = "Снять с доски";
+                    showStatus("Не удалось снять резюме. Попробуй ещё раз.", "error");
                 }
             });
 

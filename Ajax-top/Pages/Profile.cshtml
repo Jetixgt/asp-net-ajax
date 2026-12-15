@@ -1,122 +1,98 @@
 @page
 @model ProfileModel
 @{
-    ViewData["Title"] = "Мой профиль";
+    ViewData["Title"] = "Профиль";
     var email = Model.Account.Email ?? Model.Account.UserName ?? "";
     var login = email.Contains('@') ? email[..email.IndexOf('@')] : email;
     var initial = string.IsNullOrEmpty(login) ? "?" : login[0].ToString().ToUpper();
     var latest = Model.Resumes.FirstOrDefault();
+    var phone = latest?.Phone is { Length: > 0 } p ? p : Model.Account.PhoneNumber ?? "не указан";
 }
 
-<div class="profile-page">
-    <section class="profile-hero">
-        <div class="profile-avatar">@initial</div>
-        <div class="profile-hero-text">
-            <p class="home-label">ЛИЧНЫЙ КАБИНЕТ</p>
+<div class="page">
+    <section class="id-card" aria-label="Карточка студента">
+        <div class="id-card-photo" aria-hidden="true">@initial</div>
+        <div class="id-card-body">
+            <p class="id-card-title">Студенческий билет</p>
             <h1>@login</h1>
-            <p class="profile-email">@email</p>
-            <div class="profile-chips">
-                <span class="profile-chip">
-                    @(Model.Account.EmailConfirmed ? "Email подтверждён" : "Email не подтверждён")
-                </span>
-                <span class="profile-chip">Студент колледжа</span>
-            </div>
+            <dl class="id-card-fields">
+                <div><dt>Email</dt><dd>@email</dd></div>
+                <div><dt>Специальность</dt><dd>@(Model.Specialities.Count > 0 ? string.Join(", ", Model.Specialities) : "не указана")</dd></div>
+                <div><dt>Курс</dt><dd>@(latest is null ? "не указан" : latest.Course)</dd></div>
+                <div><dt>Телефон</dt><dd>@phone</dd></div>
+            </dl>
         </div>
-        <div class="profile-hero-actions">
-            <a class="profile-btn profile-btn-light" asp-page="/CreateResume">Создать резюме</a>
-            <a class="profile-btn profile-btn-outline" asp-page="/MyResumes">Мои резюме</a>
-        </div>
+        <span class="stamp stamp-round">@(Model.Account.EmailConfirmed ? "Email подтверждён" : "Email не подтверждён")</span>
     </section>
 
-    <section class="profile-stats">
-        <div class="profile-stat">
-            <b>@Model.Resumes.Count</b>
-            <span>резюме</span>
+    <div class="profile-actions">
+        <a class="btn" asp-page="/CreateResume">Повесить резюме</a>
+        <a class="btn btn-ghost" asp-page="/MyResumes">Мои резюме</a>
+    </div>
+
+    <dl class="tallies">
+        <div class="tally tally-reverse">
+            <dt class="tally-label">резюме</dt>
+            <dd class="tally-number">@Model.Resumes.Count</dd>
         </div>
-        <div class="profile-stat">
-            <b>@Model.Specialities.Count</b>
-            <span>специальностей</span>
+        <div class="tally tally-reverse">
+            <dt class="tally-label">специальностей</dt>
+            <dd class="tally-number">@Model.Specialities.Count</dd>
         </div>
-        <div class="profile-stat">
-            <b>@Model.Technologies.Count</b>
-            <span>технологий</span>
+        <div class="tally tally-reverse">
+            <dt class="tally-label">технологий</dt>
+            <dd class="tally-number">@Model.Technologies.Count</dd>
         </div>
-    </section>
+    </dl>
 
     <div class="profile-grid">
-        <section class="profile-card">
-            <h2>Основная информация</h2>
-            <dl class="profile-info">
-                <div>
-                    <dt>Имя пользователя</dt>
-                    <dd>@login</dd>
-                </div>
-                <div>
-                    <dt>Email</dt>
-                    <dd>@email</dd>
-                </div>
-                <div>
-                    <dt>Телефон</dt>
-                    <dd>@(latest?.Phone is { Length: > 0 } phone ? phone : Model.Account.PhoneNumber ?? "не указан")</dd>
-                </div>
-                <div>
-                    <dt>Специальность</dt>
-                    <dd>@(Model.Specialities.Count > 0 ? string.Join(", ", Model.Specialities) : "не указана")</dd>
-                </div>
-                <div>
-                    <dt>Курс</dt>
-                    <dd>@(latest is null ? "—" : latest.Course)</dd>
-                </div>
-            </dl>
-        </section>
-
-        <section class="profile-card">
+        <section class="sheet">
             <h2>Навыки</h2>
             @if (Model.Technologies.Count == 0)
             {
-                <p class="profile-muted">Навыки появятся, когда ты добавишь технологии в резюме.</p>
+                <p class="muted">Навыки появятся, когда ты добавишь технологии в резюме.</p>
             }
             else
             {
-                <ul class="profile-skills">
+                <ul class="skill-list">
                     @foreach (var technology in Model.Technologies)
                     {
-                        <li>@technology.Name <small>× @technology.Count</small></li>
+                        <li><mark>@technology.Name</mark> <span class="muted">в @technology.Count из @Model.Resumes.Count резюме</span></li>
                     }
                 </ul>
             }
 
-            <h2 class="profile-subtitle">Последние резюме</h2>
+            <h2>Последние резюме</h2>
             @if (Model.Resumes.Count == 0)
             {
-                <p class="profile-muted">Резюме пока нет.</p>
+                <p class="muted">Резюме пока нет.</p>
             }
             else
             {
-                <ul class="profile-resumes">
+                <ul class="resume-links">
                     @foreach (var resume in Model.Resumes.Take(3))
                     {
                         <li>
-                            <a asp-page="/Resume" asp-route-id="@resume.Id">@resume.Name</a>
-                            <span>@resume.Speciality</span>
+                            <a class="link-pen" asp-page="/Resume" asp-route-id="@resume.Id">@resume.Name</a>
+                            <span class="muted">@resume.Speciality</span>
                         </li>
                     }
                 </ul>
             }
         </section>
 
-        <section class="profile-card profile-card-db">
+        <section class="index-card">
             <h2>Запись в базе данных</h2>
-            <p class="profile-muted">Так профиль хранится в таблице <code>AspNetUsers</code>.</p>
-            <table class="profile-db">
+            <p class="muted">Так аккаунт хранится в таблице <code>AspNetUsers</code>.</p>
+            <table class="db-table">
                 <tbody>
-                    <tr><th>Id</th><td><code>@Model.Account.Id</code></td></tr>
-                    <tr><th>UserName</th><td>@Model.Account.UserName</td></tr>
-                    <tr><th>NormalizedEmail</th><td>@Model.Account.NormalizedEmail</td></tr>
-                    <tr><th>EmailConfirmed</th><td>@Model.Account.EmailConfirmed</td></tr>
-                    <tr><th>LockoutEnabled</th><td>@Model.Account.LockoutEnabled</td></tr>
-                    <tr><th>AccessFailedCount</th><td>@Model.Account.AccessFailedCount</td></tr>
-                    <tr><th>Students (резюме)</th><td>@Model.Resumes.Count</td></tr>
+                    <tr><th scope="row">Id</th><td><code>@Model.Account.Id</code></td></tr>
+                    <tr><th scope="row">UserName</th><td>@Model.Account.UserName</td></tr>
+                    <tr><th scope="row">NormalizedEmail</th><td>@Model.Account.NormalizedEmail</td></tr>
+                    <tr><th scope="row">EmailConfirmed</th><td>@Model.Account.EmailConfirmed</td></tr>
+                    <tr><th scope="row">LockoutEnabled</th><td>@Model.Account.LockoutEnabled</td></tr>
+                    <tr><th scope="row">AccessFailedCount</th><td>@Model.Account.AccessFailedCount</td></tr>
+                    <tr><th scope="row">Students (резюме)</th><td>@Model.Resumes.Count</td></tr>
                 </tbody>
             </table>
         </section>

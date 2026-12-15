@@ -4,43 +4,46 @@
     ViewData["Title"] = "Вход";
 }
 
-<section class="auth-card">
-    <div class="auth-side">
-        <p class="auth-badge">С возвращением</p>
-        <h2>Продолжим строить карьеру</h2>
+<div class="page auth">
+    <aside class="sticky-note">
+        <p class="hand">С возвращением!</p>
         <ul>
-            <li>Редактируй свои резюме</li>
+            <li>Изменяй свои резюме</li>
             <li>Смотри анкеты других студентов</li>
-            <li>Будь на виду у работодателей</li>
+            <li>Снимай с доски то, что устарело</li>
         </ul>
-    </div>
+    </aside>
 
-    <div class="auth-body">
+    <section class="sheet auth-sheet">
         <h1>Вход</h1>
-        <p class="auth-lead">Введи email и пароль от аккаунта CollegeJob</p>
+        <p class="page-lead">Введи email и пароль от аккаунта</p>
 
-        <form method="post" class="auth-fields">
+        <form method="post" class="auth-form">
             <input type="hidden" asp-for="ReturnUrl" />
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <div class="auth-field">
+            <div class="field">
                 <label asp-for="Input.Email">Email</label>
-                <input asp-for="Input.Email" type="email" placeholder="email@example.com">
+                <input asp-for="Input.Email" type="email" placeholder="email@example.com" autocomplete="username">
                 <span asp-validation-for="Input.Email" class="text-danger"></span>
             </div>
-            <div class="auth-field">
+            <div class="field">
                 <label asp-for="Input.Password">Пароль</label>
-                <input asp-for="Input.Password" type="password" placeholder="Твой пароль">
+                <input asp-for="Input.Password" type="password" placeholder="Твой пароль" autocomplete="current-password">
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
-            <label class="auth-check">
+            <span class="choice choice-check">
                 <input asp-for="Input.RememberMe" type="checkbox">
-                Запомнить меня
-            </label>
+                <label asp-for="Input.RememberMe">Запомнить меня</label>
+            </span>
 
-            <button type="submit" class="auth-submit">Войти</button>
+            <button type="submit" class="btn btn-wide">Войти</button>
         </form>
 
-        <p class="auth-switch">Нет аккаунта? <a asp-page="/Account/Register">Зарегистрироваться</a></p>
-    </div>
-</section>
+        <p class="auth-switch">Нет аккаунта? <a class="link-pen" asp-page="/Account/Register">Зарегистрироваться</a></p>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

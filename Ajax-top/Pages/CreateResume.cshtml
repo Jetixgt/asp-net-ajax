@@ -1,337 +1,333 @@
 @page
 @model CreateResumeModel
-@* @{
-    Layout = null;
-    } *@
+@{
+    ViewData["Title"] = "Повесить резюме";
+}
 
-@* @{
-    ViewData["Title"] = "Home page";
-    } *@
-
-<div class="form-container">
-
-    <h1>Анкета студента</h1>
-
-    <p class="description">
-        Введите свои данные
-    </p>
-
-    <form method="post">
-        @Html.AntiForgeryToken()
-
-        <div class="form-group">
-            <label>Имя-фамилия:</label>
-            <input type="text" name="Name" placeholder="Введите имя" required>
+<div class="page">
+    <header class="page-head">
+        <div>
+            <h1>Повесить резюме</h1>
+            <p class="page-lead">
+                Заполни анкету. Рядом видно, как объявление будет выглядеть на доске.
+            </p>
         </div>
+    </header>
 
-        <div class="form-group">
-            <label>Номер телефона:</label>
-            <input type="tel" name="Phone" placeholder="+7" required>
-        </div>
+    <div class="compose">
+        <form method="post" class="sheet form-sheet" id="resume-form">
+            @Html.AntiForgeryToken()
 
-        <div class="form-group">
-            <label>Email:</label>
-            <input type="email" name="Email" placeholder="email@example.com" required>
-        </div>
-
-        <div class="form-group">
-            <label>Специальность:</label>
-
-            <div class="speciality">
-
-                <input type="radio" name="Speciality" value="Программирование" id="dev">
-                <label for="dev">Программирование</label>
-
-                <br>
-
-                <input type="radio" name="Speciality" value="Дизайн" id="design">
-                <label for="design">Дизайн</label>
-
-                <br>
-
-                <input type="radio" name="Speciality" value="Маркетинг" id="marketing">
-                <label for="marketing">Маркетинг</label>
-
+            <div class="field">
+                <label for="name">Имя и фамилия</label>
+                <input id="name" type="text" name="Name" placeholder="Анна Смирнова"
+                       autocomplete="name" required>
             </div>
-        </div>
-        <div class="form-group">
-            <label for="courses">Курс:</label>
-            <select name="Course" id="courses">
-                <option value="1 курс">1 курс</option>
-                <option value="2 курс">2 курс</option>
-                <option value="3 курс">3 курс</option>
-                <option value="4 курс">4 курс</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label for="">Дата рождения:</label>
-            <input type="date" name="BirthDate" required>
-        </div>
-        <div class="form-group">
-            <label for="">Технологии:</label>
-            <div class="speciality">
-                <input type="checkbox" name="Technologies" value="HTML/CSS" id="html">
-                <label for="html">HTML/CSS</label>
-                <br>
-                <input type="checkbox" name="Technologies" value="JavaScript" id="js">
-                <label for="js">JavaScript</label>
-                <br>
-                <input type="checkbox" name="Technologies" value="C#" id="csharp">
-                <label for="csharp">C#</label>
-                <br>
-                <input type="checkbox" name="Technologies" value="Python" id="python">
-                <label for="python">Python</label>
-            </div>
-        </div>
 
-        <button class="form-button" type="submit">
-            Отправить
-        </button>
-        <button class="clear-button" type="reset">Очистить</button>
-    </form>
+            <div class="field-row">
+                <div class="field">
+                    <label for="phone">Телефон</label>
+                    <input id="phone" type="tel" name="Phone" placeholder="+7 900 000-00-00"
+                           autocomplete="tel" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" name="Email" placeholder="email@example.com"
+                           autocomplete="email" required>
+                </div>
+            </div>
 
-    <div id="status" class="status"></div>
+            <fieldset class="field">
+                <legend>Специальность</legend>
+                <div class="choices">
+                    <span class="choice choice-circle">
+                        <input type="radio" name="Speciality" value="Программирование" id="dev" required>
+                        <label for="dev">Программирование</label>
+                    </span>
+                    <span class="choice choice-circle">
+                        <input type="radio" name="Speciality" value="Дизайн" id="design">
+                        <label for="design">Дизайн</label>
+                    </span>
+                    <span class="choice choice-circle">
+                        <input type="radio" name="Speciality" value="Маркетинг" id="marketing">
+                        <label for="marketing">Маркетинг</label>
+                    </span>
+                </div>
+            </fieldset>
 
-    @* КАРТОЧКА ПОСЛЕДНЕГО ДОБАВЛЕННОГО СТУДЕНТА *@
-    <div id="result" class="student-card">
+            <div class="field-row">
+                <div class="field">
+                    <label for="courses">Курс</label>
+                    <select name="Course" id="courses" required>
+                        <option value="">Выбери курс</option>
+                        <option value="1 курс">1 курс</option>
+                        <option value="2 курс">2 курс</option>
+                        <option value="3 курс">3 курс</option>
+                        <option value="4 курс">4 курс</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="birthdate">Дата рождения</label>
+                    <input id="birthdate" type="date" name="BirthDate" required>
+                </div>
+            </div>
 
-        <div class="student-card-header">
-            <h2>Анкета отправлена</h2>
-            <p>Данные студента</p>
-        </div>
+            <fieldset class="field">
+                <legend>Технологии</legend>
+                <div class="choices">
+                    <span class="choice choice-mark">
+                        <input type="checkbox" name="Technologies" value="HTML/CSS" id="html">
+                        <label for="html">HTML/CSS</label>
+                    </span>
+                    <span class="choice choice-mark">
+                        <input type="checkbox" name="Technologies" value="JavaScript" id="js">
+                        <label for="js">JavaScript</label>
+                    </span>
+                    <span class="choice choice-mark">
+                        <input type="checkbox" name="Technologies" value="C#" id="csharp">
+                        <label for="csharp">C#</label>
+                    </span>
+                    <span class="choice choice-mark">
+                        <input type="checkbox" name="Technologies" value="Python" id="python">
+                        <label for="python">Python</label>
+                    </span>
+                </div>
+            </fieldset>
 
-        <div class="student-info">
-            <div class="info-item">
-                <span>Имя</span>
-                <strong id="result-name"></strong>
+            <div class="form-actions">
+                <button class="btn" type="submit">Повесить на доску</button>
+                <button class="btn btn-ghost" type="reset">Очистить</button>
             </div>
-            <div class="info-item">
-                <span>Телефон</span>
-                <strong id="result-phone"></strong>
-            </div>
-            <div class="info-item">
-                <span>Email</span>
-                <strong id="result-email"></strong>
-            </div>
-            <div class="info-item">
-                <span>Специальность</span>
-                <strong id="result-speciality"></strong>
-            </div>
-            <div class="info-item">
-                <span>Курс</span>
-                <strong id="result-course"></strong>
-            </div>
-            <div class="info-item">
-                <span>Дата рождения</span>
-                <strong id="result-birthdate"></strong>
-            </div>
-            <div class="info-item">
-                <span>Технологии</span>
-                <strong id="result-technologies"></strong>
-            </div>
-        </div>
 
+            <p id="status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="compose-preview" aria-label="Предпросмотр объявления">
+            <p class="hand">так его увидят работодатели</p>
+            <article class="flyer flyer-preview" id="preview">
+                <span class="stamp-posted" id="preview-posted" hidden>Висит на доске</span>
+                <span class="stamp" id="preview-speciality"></span>
+                <h2 class="flyer-name" id="preview-name"></h2>
+                <p class="flyer-meta" id="preview-course"></p>
+                <p class="flyer-skills" id="preview-technologies"></p>
+                <p class="flyer-contact" id="preview-email"></p>
+                <div class="flyer-actions">
+                    <a class="link-pen" id="preview-link" href="#" hidden>Открыть резюме</a>
+                </div>
+                <div class="tear-tabs" aria-hidden="true">
+                    @for (var i = 0; i < 6; i++)
+                    {
+                        <span class="tear-tab"><span class="preview-phone"></span></span>
+                    }
+                </div>
+            </article>
+        </aside>
     </div>
 
-    @* СПИСОК МОИХ РЕЗЮМЕ *@
-    <div class="students-section">
-        <h2>Мои резюме</h2>
-        <div id="students-list"></div>
-    </div>
+    <section class="my-list" aria-labelledby="my-list-title">
+        <h2 id="my-list-title">Твои резюме на доске</h2>
+        <div id="students-list" class="board board-compact"></div>
+    </section>
 </div>
 
-<script>
-    @* НАХОДИМ ЭЛЕМЕНТЫ СТРАНИЦЫ - ФОРМА, КНОПКА, СТАТУС *@
-    const form = document.querySelector("form");
-    const button = form.querySelector("button[type='submit']");
-    const status = document.querySelector("#status");
-    const studentsList = document.querySelector("#students-list");
- 
-    @* ОТПРАВКА ФОРМЫ *@
-        form.addEventListener("submit", async function (event) {
-            event.preventDefault();
+@section Scripts {
+    <script>
+        (function () {
+            const form = document.querySelector("#resume-form");
+            const submit = form.querySelector("button[type='submit']");
+            const status = document.querySelector("#status");
+            const list = document.querySelector("#students-list");
+            const token = form.querySelector('input[name="__RequestVerificationToken"]').value;
 
-            button.textContent = "Отправка..."
-            button.disabled = true;
+            const preview = {
+                card: document.querySelector("#preview"),
+                posted: document.querySelector("#preview-posted"),
+                speciality: document.querySelector("#preview-speciality"),
+                name: document.querySelector("#preview-name"),
+                course: document.querySelector("#preview-course"),
+                technologies: document.querySelector("#preview-technologies"),
+                email: document.querySelector("#preview-email"),
+                link: document.querySelector("#preview-link"),
+                phones: document.querySelectorAll(".preview-phone")
+            };
 
-            const formData = new FormData(form);
+            // после успешной отправки форма очищается, а предпросмотр остаётся
+            let keepPreview = false;
 
-            try {
-                const response = await fetch("", {
-                    method: "POST",
-                    body: formData
-                });
-
-                if (!response.ok) {
-                    throw new Error("Ошибка сервера");
-                }
-
-                const data = await response.json();
-                console.log(data);
-                await new Promise(resolve => setTimeout(resolve, 1500));
-
-                @* ПОДСТАВЛЯЕМ ДАННЫЕ ПОСЛЕДНЕГО ДОБАВЛЕННОГО СТУДЕНТА *@
-                document.querySelector("#result-name").textContent = data.name;
-                document.querySelector("#result-phone").textContent = data.phone;
-                document.querySelector("#result-email").textContent = data.email;
-                document.querySelector("#result-speciality").textContent = data.speciality;
-                document.querySelector("#result-course").textContent = data.course;
-                document.querySelector("#result-birthdate").textContent = data.birthDate;
-                document.querySelector("#result-technologies").textContent = data.technologies;
-
-                @* ПОКАЗЫВАЕМ АНКЕТУ СТУДЕНТА ЧЕРЕЗ СТИЛЬ DISPLAY: BLOCK *@
-                    document.querySelector("#result").style.display = "block";
-                status.textContent = "Анкета успешно отправлена";
-            
-                @* ОБНОВЛЯЕМ СПИСОК СТУДЕНТОВ *@
-                    await loadStudents();
-
-                @* ОЧИЩАЕМ ФОРМУ *@
-                    form.reset();
-            } catch (error) {
-                console.error(error)
-                status.textContent = "Не удалось отправить анкету";
-            } finally {
-                button.disabled = false;
-                button.textContent = "Отправить";
+            function escapeHtml(value) {
+                const div = document.createElement("div");
+                div.textContent = value ?? "";
+                return div.innerHTML;
             }
-        });
 
-    @* ЗАЩИТА ОТ ВСТАВКИ HTML В КАРТОЧКИ *@
-        function escapeHtml(value) {
-            const div = document.createElement("div");
-            div.textContent = value ?? "";
-            return div.innerHTML;
-        }
-
-    @* ПОЛУЧЕНИЕ СПИСКА СТУДЕНТОВ *@
-        async function loadStudents() {
-            try {
-                const response = await fetch("?handler=Students");
-
-                if (!response.ok) {
-                    throw new Error("Ошибка загрузки студентов")
+            function readForm() {
+                const data = new FormData(form);
+                return {
+                    name: data.get("Name"),
+                    phone: data.get("Phone"),
+                    email: data.get("Email"),
+                    speciality: data.get("Speciality"),
+                    course: data.get("Course"),
+                    technologies: data.getAll("Technologies")
                 };
-            
-                const students = await response.json()
-
-                @* ОЧИЩАЕМ СТАРЫЙ СПИСОК *@
-                    studentsList.innerHTML = "";
-
-                students.forEach(student => {
-                    const card = document.createElement("div");
-                    card.className = "student-card";
-                    card.innerHTML = `
-                    <div class="student-card-header">
-                        <div>
-                            <h2>
-                                ${escapeHtml(student.name)}
-                            </h2>
-                            <p>
-                                ${escapeHtml(student.speciality)}
-                            </p>
-                        </div>
-                    </div>
-                    <div class="student-info">
-                        <div class="info-item">
-                            <span>
-                                Телефон: 
-                            </span>
-                            <strong>
-                                ${escapeHtml(student.phone)}
-                            </strong>
-                        </div>
-                        <div class="info-item">
-                            <span>
-                                Email: 
-                            </span>
-                            <strong>
-                                ${escapeHtml(student.email)}
-                            </strong>
-                        </div>
-                        <div class="info-item">
-                            <span>
-                                Курс: 
-                            </span>
-                            <strong>
-                                ${escapeHtml(student.course)}
-                            </strong>
-                        </div>
-                        <div class="info-item">
-                            <span>
-                                Дата рождения: 
-                            </span>
-                            <strong>
-                                ${escapeHtml(student.birthDate)}
-                            </strong>
-                        </div>
-                        <div class="info-item">
-                            <span>
-                                Технологии: 
-                            </span>
-                            <strong>
-                                ${escapeHtml(student.technologies.join(", "))}
-                            </strong>
-                        </div>
-                    </div>
-                    <button 
-                        class="delete-button" 
-                        onclick="deleteStudent(${student.id})">
-                        Удалить
-                    </button>
-                    `;
-
-                    studentsList.appendChild(card);
-
-                });
-            } catch (error) {
-                console.error(error);
-                studentsList.innerHTML = `
-                <div class="result">
-                Не удалось загрузить список студентов
-                </div>
-                `;
-
             }
-        }
 
-    @* УДАЛЕНИЕ АНКЕТЫ СТУДЕНТА *@
-        async function deleteStudent(id) {
-            try {
-                const token = document.querySelector(
-                    'input[name="__RequestVerificationToken"]'
-                ).value;
+            // показываем, как будет выглядеть объявление
+            function renderPreview(resume) {
+                preview.speciality.textContent = resume.speciality || "Специальность";
+                preview.name.textContent = (resume.name || "").trim() || "Имя Фамилия";
+                preview.course.textContent = resume.course || "Курс не выбран";
+                preview.email.textContent = (resume.email || "").trim() || "email@example.com";
+                preview.technologies.innerHTML = resume.technologies && resume.technologies.length
+                    ? resume.technologies.map(t => `<mark>${escapeHtml(t)}</mark>`).join(" ")
+                    : '<span class="muted">Технологии не выбраны</span>';
+                const phone = (resume.phone || "").trim() || "+7 900 000-00-00";
+                preview.phones.forEach(span => span.textContent = phone);
+                preview.card.classList.toggle("is-draft", !resume.name);
+            }
 
-                const response = await fetch("?handler=Delete&id=" + id, {
-                    method: "POST",
-                    headers: {
-                        "RequestVerificationToken": token
+            function setPosted(id) {
+                preview.posted.hidden = id == null;
+                preview.link.hidden = id == null;
+                if (id != null) {
+                    preview.link.href = "/Resume?id=" + encodeURIComponent(id);
+                }
+            }
+
+            function setStatus(text, kind) {
+                status.textContent = text;
+                status.dataset.kind = kind || "";
+            }
+
+            form.addEventListener("input", function () {
+                setPosted(null);
+                renderPreview(readForm());
+            });
+
+            // ОТПРАВКА ФОРМЫ ЧЕРЕЗ AJAX
+            form.addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                submit.disabled = true;
+                submit.textContent = "Вешаем...";
+                setStatus("");
+
+                try {
+                    const response = await fetch("", {
+                        method: "POST",
+                        body: new FormData(form)
+                    });
+                    const data = await response.json().catch(() => null);
+
+                    if (!response.ok || !data) {
+                        throw new Error(data?.message || "Сервер вернул " + response.status);
                     }
-                });
 
-                if (!response.ok) {
-                    throw new Error("Ошибка удаления");
-                }
+                    renderPreview(data);
+                    setPosted(data.id);
+                    setStatus("Резюме висит на доске.", "ok");
 
-                const result = await response.json();
-
-                if (result.success) {
-                    status.textContent = "Анкета студента удалена";
                     await loadStudents();
+
+                    keepPreview = true;
+                    form.reset();
+                } catch (error) {
+                    console.error(error);
+                    setStatus("Не удалось повесить резюме. " + error.message, "error");
+                } finally {
+                    submit.disabled = false;
+                    submit.textContent = "Повесить на доску";
+                }
+            });
+
+            // ОЧИСТКА ФОРМЫ
+            form.addEventListener("reset", function () {
+                if (keepPreview) {
+                    keepPreview = false;
+                    return;
+                }
+                setPosted(null);
+                setStatus("");
+                renderPreview({});
+            });
+
+            // СПИСОК РЕЗЮМЕ ТЕКУЩЕГО ПОЛЬЗОВАТЕЛЯ
+            async function loadStudents() {
+                try {
+                    const response = await fetch("?handler=Students");
+                    if (!response.ok) {
+                        throw new Error("Ошибка загрузки резюме");
+                    }
+                    const students = await response.json();
+
+                    if (students.length === 0) {
+                        list.innerHTML = '<p class="muted">Пока пусто. Заполни анкету, и резюме появится здесь.</p>';
+                        return;
+                    }
+
+                    list.innerHTML = students.map(student => `
+                        <article class="flyer flyer-compact">
+                            <span class="stamp">${escapeHtml(student.speciality)}</span>
+                            <h3 class="flyer-name">${escapeHtml(student.name)}</h3>
+                            <p class="flyer-meta">${escapeHtml(student.course)}, ${escapeHtml(student.phone)}</p>
+                            <p class="flyer-skills">${student.technologies.length
+                                ? student.technologies.map(t => `<mark>${escapeHtml(t)}</mark>`).join(" ")
+                                : '<span class="muted">Технологии не указаны</span>'}</p>
+                            <div class="flyer-actions">
+                                <a class="link-pen" href="/Resume?id=${student.id}">Открыть</a>
+                                <button type="button" class="link-danger" data-delete-id="${student.id}">Снять с доски</button>
+                            </div>
+                        </article>`).join("");
+                } catch (error) {
+                    console.error(error);
+                    list.innerHTML = '<p class="form-status" data-kind="error">Не удалось загрузить список резюме. Обнови страницу.</p>';
+                }
+            }
+
+            // УДАЛЕНИЕ: первое нажатие просит подтверждения, второе удаляет
+            list.addEventListener("click", async function (event) {
+                const button = event.target.closest("[data-delete-id]");
+                if (!button) {
+                    return;
                 }
 
-            } catch (error) {
-                console.error(error);
-                status.textContent = "Не удалось удалить анкету студента";
-            }
-        }
+                if (!button.classList.contains("is-confirm")) {
+                    button.classList.add("is-confirm");
+                    button.textContent = "Точно снять? Нажми ещё раз";
+                    clearTimeout(button.resetTimer);
+                    button.resetTimer = setTimeout(() => {
+                        button.classList.remove("is-confirm");
+                        button.textContent = "Снять с доски";
+                    }, 5000);
+                    return;
+                }
 
-    @* ОЧИСТКА ФОРМЫ *@
-        form.addEventListener("reset", function () {
-            document.querySelector('#result').style.display = 'none';
-            document.querySelector('#status').textContent = '';
-        })
-    @* ЗАГРУЗКА СПИСКА ПРИ ОТКРЫТИИ *@
-        loadStudents();
+                clearTimeout(button.resetTimer);
+                button.disabled = true;
 
-</script>
+                try {
+                    const response = await fetch("?handler=Delete&id=" + encodeURIComponent(button.dataset.deleteId), {
+                        method: "POST",
+                        headers: { "RequestVerificationToken": token }
+                    });
+                    if (!response.ok) {
+                        throw new Error("Ошибка удаления");
+                    }
+                    const result = await response.json();
+                    if (result.success) {
+                        setStatus("Резюме снято с доски.", "ok");
+                        setPosted(null);
+                        await loadStudents();
+                    }
+                } catch (error) {
+                    console.error(error);
+                    button.disabled = false;
+                    setStatus("Не удалось снять резюме. Попробуй ещё раз.", "error");
+                }
+            });
+
+            renderPreview({});
+            loadStudents();
+        })();
+    </script>
+}

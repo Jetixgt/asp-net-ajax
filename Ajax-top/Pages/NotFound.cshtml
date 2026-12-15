@@ -1,0 +1,17 @@
+@page
+@{
+    ViewData["Title"] = "Не найдено";
+}
+
+<div class="page page-tiny">
+    <section class="sheet">
+        <h1>Такой страницы нет</h1>
+        <p class="page-lead">
+            Возможно, резюме уже сняли с доски или в адресе опечатка.
+        </p>
+        <div class="form-actions">
+            <a class="btn" asp-page="/Resumes">Открыть доску</a>
+            <a class="btn btn-ghost" asp-page="/Index">На главную</a>
+        </div>
+    </section>
+</div>
